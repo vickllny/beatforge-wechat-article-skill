@@ -1,0 +1,57 @@
+# BeatForge WeChat Article — 输入契约模板
+#
+# 填空即用：把这份模板复制一份，填掉需要的字段，交给 skill。
+# 留空的字段 skill 会按 references/style-system.md 的默认规则推断，并在结果备注里
+# 说明所用假设。带 [必填] 的字段缺失可能导致产出方向错误。
+#
+# 用法示例：
+#   "用 brief.template.yaml，owner=轻转云，topic=图片转PDF变糊，audience=office-worker，
+#    style=product-solution，goal=convert，outputs=[md,html,cover,structure]"
+
+# ── 内容主体（owner profile）─────────────────────────────
+owner:
+  type:            # creator / brand / product / service / community / team / newsletter / custom
+  name:            # 品牌/产品/作者名；无产品可留空
+  domain:          # 领域，如：文件处理工具 / AI 开发者 / 职场效率
+  offer:           # 提供什么（产品/服务/课程/观点）；非商业内容可留空
+  trust_assets:    # 可信来源：经验 / 案例 / 截图 / 官方来源 / 数据 / 产品流程 / 访谈
+  house_tone:      # 语气基调，如：理性克制 / 媒体化犀利 / 亲切口语
+  visual_identity: # 品牌色、符号、图像风格、禁用视觉
+  forbidden_claims:  # 绝不能说的话（合规/事实边界）
+
+# ── 文章 brief ───────────────────────────────────────────
+brief:
+  topic:           # [必填] 选题
+  change:          # [必填] 正在发生的变化 / 要解决的问题
+  reader_decision: # [必填] 读者读完该做的判断或动作
+  goal:            # inform / convert / teach / compare / evaluate / warn / collect-comments
+  audience:        # tech / product / business / office-worker / student-parent / developer-tool-user / custom
+  style:           # technology-judgment / product-solution / efficiency-comparison /
+                   # scenario-story / case-review / tutorial-checklist / evaluation-report / expert-framework /
+                   # community-discussion / custom
+  style_secondary: # 可选，至多一个次风格
+  family:          # product-service / expert-education / community-discussion /
+                   # news-analysis / case-story / evaluation-comparison
+
+# ── 证据与主张级别 ───────────────────────────────────────
+evidence:
+  sources:         # 官方链接 / 截图 / 实验记录 / 产品流程 / 用户场景；列表
+  evidence_type:   # official-source / screenshot / experiment / product-flow / user-scenario / case
+  claim_level:     # observation / judgment / evaluation / recommendation
+  # 评测类文章（Codex/Cursor/Claude Code 等）必须补齐以下字段，否则不得下评测结论：
+  eval:
+    repo:          # 仓库或 fork
+    commit:        # commit SHA + 干净 git 状态
+    task_prompt:   # 精确任务
+    acceptance:    # 验收标准
+    baseline:      # 基线
+    target:        # 目标
+    metrics:       # 完成时间 / 成功率 / 成本 / 人工介入次数 / 验证结果
+
+# ── 转化与产出 ───────────────────────────────────────────
+delivery:
+  cta:             # 需要转化时填：扫码体验 / 添加客服 / 预约演示 …；非商业留空
+  cta_asset:       # 二维码/联系图资源路径，如 assets/<slug>-qrcode.png
+  outputs:         # [必填] md / html / cover-prompt / structure-prompt / package / validation
+  slug:            # 文件名 slug（英文短横线），如 image-to-pdf-clarity
+  constraints:     # 字数、语气、禁用词、来源要求、素材规则

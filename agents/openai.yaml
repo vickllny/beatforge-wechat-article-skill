@@ -1,0 +1,4 @@
+interface:
+  display_name: "BeatForge WeChat Article"
+  short_description: "Generic WeChat article style system"
+  default_prompt: "Use $beatforge-wechat-article-skill for any creator/brand WeChat article with audience, style, cover, and validation."

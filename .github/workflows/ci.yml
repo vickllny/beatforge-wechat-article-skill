@@ -1,0 +1,28 @@
+name: CI
+
+# Runs the validator self-test on every push and pull request.
+# Effective when this skill is published as a standalone repository
+# (GitHub Actions only reads workflows from the repository root .github/).
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run validator self-test
+        run: python3 scripts/test_validate_article_package.py
+      - name: Validate the bundled example package
+        run: |
+          python3 scripts/validate_article_package.py examples/image-to-pdf-clarity --kind product --require-cta --image-size 1200x675
